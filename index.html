@@ -342,6 +342,34 @@
       margin-top:0.1rem;
     }
 
+    /* Enquiry forms: native POST fallback, accessible feedback and mobile inputs. */
+    [hidden]{display:none!important;}
+    .enquiry-layout{grid-template-columns:minmax(0,1fr);}
+    .enquiry-layout.has-preview{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .enquiry-fields{border:0;min-width:0;padding:0;margin:0;}
+    .enquiry-fields legend{font-size:1.1rem;font-weight:700;margin-bottom:0.65rem;}
+    [data-enquiry-form] input,[data-enquiry-form] textarea{font-size:1rem;}
+    [data-enquiry-form] textarea{min-height:120px;}
+    [data-enquiry-form] .form-help{margin-bottom:1rem;}
+    .enquiry-actions{display:flex;flex-wrap:wrap;gap:0.6rem;margin:0.8rem 0;}
+    .enquiry-actions .btn{min-height:44px;}
+    .enquiry-feedback{font-size:0.95rem;line-height:1.5;overflow-wrap:anywhere;}
+    .enquiry-feedback[data-state="error"]{color:#ffb4ab;}
+    .enquiry-feedback[data-state="success"]{color:#b9efc8;}
+    .enquiry-feedback:not(:empty){margin:0.75rem 0;}
+    .enquiry-preview{min-width:0;}
+    .enquiry-preview .summary{overflow-wrap:anywhere;}
+    .enquiry-preview .btn{align-self:flex-start;}
+    .btn:disabled{opacity:0.65;cursor:default;transform:none;}
+    .btn:focus-visible,[data-enquiry-form] input:focus-visible,
+    [data-enquiry-form] textarea:focus-visible,.summary:focus-visible{
+      outline:2px solid var(--accent-soft);outline-offset:3px;
+    }
+    [data-enquiry-form] [aria-invalid="true"]{border-color:#ffb4ab;}
+    @media(max-width:768px){
+      .enquiry-layout.has-preview{grid-template-columns:minmax(0,1fr);}
+    }
+
     .contact-cols{
       display:grid;
       grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
@@ -474,9 +502,8 @@ footer a:hover {
       <div class="services-grid">
         <article class="card">
           <div class="card-header">
-            <input type="checkbox" id="svc-audit"
-  aria-label="Automation System Health Audit"
-  onchange="syncService('Automation System Health Audit',this.checked)">
+            <input type="checkbox" id="svc-audit" name="services" form="enquiry-form"
+  value="Automation System Health Audit" aria-label="Automation System Health Audit">
             <div>
               <h3>Automation System Health Audit</h3>
               <small>Check‑up of your existing control system</small>
@@ -493,9 +520,8 @@ footer a:hover {
 
         <article class="card">
           <div class="card-header">
-            <input type="checkbox" id="svc-backup"
-  aria-label="PLC and HMI Program Backup Service"
-  onchange="syncService('PLC & HMI Program Backup Service',this.checked)">
+            <input type="checkbox" id="svc-backup" name="services" form="enquiry-form"
+  value="PLC &amp; HMI Program Backup Service" aria-label="PLC and HMI Program Backup Service">
             <div>
               <h3>PLC &amp; HMI Program Backup Service</h3>
               <small>Protect your programs before hardware fails</small>
@@ -511,9 +537,8 @@ footer a:hover {
         </article>
         <article class="card">
           <div class="card-header">
-            <input type="checkbox" id="svc-roadmap"
-  aria-label="Legacy Control System Upgrade Roadmap"
-  onchange="syncService('Legacy Control System Upgrade Roadmap',this.checked)">
+            <input type="checkbox" id="svc-roadmap" name="services" form="enquiry-form"
+  value="Legacy Control System Upgrade Roadmap" aria-label="Legacy Control System Upgrade Roadmap">
             <div>
               <h3>Legacy Control System Upgrade Roadmap</h3>
               <small>Step‑by‑step modernization plan</small>
@@ -530,9 +555,8 @@ footer a:hover {
 
         <article class="card">
           <div class="card-header">
-            <input type="checkbox" id="svc-planning"
-  aria-label="Control System Migration Planning"
-  onchange="syncService('Control System Migration Planning',this.checked)">
+            <input type="checkbox" id="svc-planning" name="services" form="enquiry-form"
+  value="Control System Migration Planning" aria-label="Control System Migration Planning">
             <div>
               <h3>Control System Migration Planning</h3>
               <small>Plan brand‑to‑brand PLC changes</small>
@@ -556,9 +580,8 @@ footer a:hover {
       <div class="services-grid">
         <article class="card">
           <div class="card-header">
-            <input type="checkbox" id="svc-plc-rewrite"
-  aria-label="Complete PLC Program Re-Engineering"
-  onchange="syncService('Complete PLC Program Re-Engineering',this.checked)">
+            <input type="checkbox" id="svc-plc-rewrite" name="services" form="enquiry-form"
+  value="Complete PLC Program Re-Engineering" aria-label="Complete PLC Program Re-Engineering">
             <div>
               <h3>Complete PLC Program Re‑Engineering</h3>
               <small>Rebuild legacy PLC code on a modern controller</small>
@@ -575,9 +598,8 @@ footer a:hover {
 
         <article class="card">
           <div class="card-header">
-            <input type="checkbox" id="svc-hmi"
-  aria-label="HMI Application Redesign and Tag Mapping"
-  onchange="syncService('HMI Application Redesign & Tag Mapping',this.checked)">
+            <input type="checkbox" id="svc-hmi" name="services" form="enquiry-form"
+  value="HMI Application Redesign &amp; Tag Mapping" aria-label="HMI Application Redesign and Tag Mapping">
             <div>
               <h3>HMI Application Redesign &amp; Tag Mapping</h3>
               <small>New operator screens matched to the new PLC program</small>
@@ -594,9 +616,8 @@ footer a:hover {
 
         <article class="card">
           <div class="card-header">
-            <input type="checkbox" id="svc-turnkey"
-  aria-label="Turnkey PLC and HMI Migration"
-  onchange="syncService('Turnkey PLC & HMI Migration (Full Re-Engineering)',this.checked)">
+            <input type="checkbox" id="svc-turnkey" name="services" form="enquiry-form"
+  value="Turnkey PLC &amp; HMI Migration (Full Re-Engineering)" aria-label="Turnkey PLC and HMI Migration">
             <div>
               <h3>Turnkey PLC &amp; HMI Migration</h3>
               <small>Full re‑engineering from old to new platform</small>
@@ -613,9 +634,8 @@ footer a:hover {
 
         <article class="card">
           <div class="card-header">
-            <input type="checkbox" id="svc-mods"
-  aria-label="PLC and HMI Program Modifications"
-  onchange="syncService('PLC & HMI Program Modifications / Feature Upgrades',this.checked)">
+            <input type="checkbox" id="svc-mods" name="services" form="enquiry-form"
+  value="PLC &amp; HMI Program Modifications / Feature Upgrades" aria-label="PLC and HMI Program Modifications">
             <div>
               <h3>PLC &amp; HMI Program Modifications / Feature Upgrades</h3>
               <small>Smaller changes and improvements to existing systems</small>
@@ -632,9 +652,8 @@ footer a:hover {
 
         <article class="card">
           <div class="card-header">
-            <input type="checkbox" id="svc-support"
-  aria-label="On-Call Automation Support"
-  onchange="syncService('On-Call Automation Support',this.checked)">
+            <input type="checkbox" id="svc-support" name="services" form="enquiry-form"
+  value="On-Call Automation Support" aria-label="On-Call Automation Support">
             <div>
               <h3>On‑Call Automation Support</h3>
               <small>Help when automation issues affect production</small>
@@ -652,38 +671,45 @@ footer a:hover {
     </section>
 
     <section id="quote-section">
-      <h2 class="section-title">Request a Service Quote</h2>
-      <p class="section-sub">Use this form to tell us which services you are interested in. We will review your information and may contact you with clarifying questions before preparing a detailed quote.</p>
-      <div class="two-col">
-        <div class="box">
-          <h3>Company &amp; Project Details</h3>
-          <label>Company Name</label>
-          <input id="f-company" type="text" placeholder="Example: Stainless Fabrication Ltd.">
-          <label>Contact Person</label>
-          <input id="f-contact" type="text" placeholder="Your name">
-          <label>Email</label>
-          <input id="f-email" type="email" placeholder="you@example.com">
-          <label>Phone</label>
-          <input id="f-phone" type="text" placeholder="Preferred contact number">
-          <label>Site Location / City</label>
-          <input id="f-location" type="text" placeholder="Example: Winnipeg, MB">
-          <label>Machine / Line Name</label>
-          <input id="f-machine" type="text" placeholder="Example: Packaging Line 3">
-          <label>Brief Description of Your Situation</label>
-          <textarea id="f-notes" placeholder="Example: Need an audit of existing control panel and small changes to add new sensor on conveyor."></textarea>
-          <div class="small">You can simply describe the problem in plain language. Technical details are helpful but not required.</div>
-          <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.6rem;">
-            <button class="btn btn-primary" type="button" onclick="generateSummary()">Generate quote summary</button>
-            <button class="btn btn-secondary" type="button" onclick="copySummary()">Copy summary to clipboard</button>
-          </div>
-          <div class="status" id="status-msg"></div>
-        </div>
-        <div class="box">
-          <h3>Quote Request Summary (Preview)</h3>
-          <p class="small" style="margin-bottom:0.4rem;">This summary can be copied into an email or sent to us directly.</p>
-          <div id="summary" class="summary">(Select services and click “Generate quote summary” to see a preview.)</div>
-          <p class="small">No prices are shown here. After reviewing the scope, AzovNorth Industries will respond with a detailed proposal and pricing.</p>
-        </div>
+      <h2 class="section-title">Send a Project Enquiry</h2>
+      <p class="section-sub">Tell us what needs attention. We will review your enquiry and contact you to discuss the scope before preparing a quote. Selecting a service above is optional.</p>
+      <div class="two-col enquiry-layout" id="enquiry-layout">
+        <form id="enquiry-form" class="box" action="https://formspree.io/f/mqarjaew" method="POST" data-enquiry-form aria-describedby="enquiry-help enquiry-status">
+          <fieldset class="enquiry-fields">
+            <legend>Your project details</legend>
+            <p class="small form-help" id="enquiry-help">Name, email and a brief description are required. Technical details are welcome, but you do not need to know the controller model.</p>
+            <label for="f-contact">Your name (required)</label>
+            <input id="f-contact" name="name" type="text" autocomplete="name" maxlength="120" pattern=".*\S.*" placeholder="Your name" required>
+            <label for="f-email">Email (required)</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+            <label for="f-phone">Phone (optional)</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="60" placeholder="Preferred contact number">
+            <label for="f-company">Company (optional)</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160" placeholder="Your company">
+            <label for="f-location">Site location / city (optional)</label>
+            <input id="f-location" name="site_location" type="text" autocomplete="address-level2" maxlength="160" placeholder="Example: Winnipeg, MB">
+            <label for="f-machine">Machine / line (optional)</label>
+            <input id="f-machine" name="machine" type="text" maxlength="160" placeholder="Example: Packaging Line 3">
+            <label for="f-notes">What needs attention? (required)</label>
+            <textarea id="f-notes" name="message" maxlength="5000" placeholder="Describe the problem or change you have in mind, and your preferred timing." required></textarea>
+            <input type="hidden" name="subject" value="New project enquiry - AzovNorth website">
+            <input type="hidden" name="enquiry_type" value="Project enquiry">
+            <div hidden aria-hidden="true"><label for="enquiry-website">Leave this field empty</label><input id="enquiry-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+            <div class="enquiry-actions"><button class="btn btn-primary" type="submit">Send Project Enquiry</button></div>
+          </fieldset>
+          <div class="status enquiry-feedback" id="enquiry-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+          <button class="btn btn-secondary" type="button" data-new-enquiry hidden>Start another enquiry</button>
+          <p class="small" style="margin-top:0.75rem;">Prefer to speak directly? <a href="tel:+12042926667">Call (204) 292-6667</a> or <a href="mailto:azovnorth@gmail.com">email us</a>. For urgent production issues, call to check availability.</p>
+          <noscript><p class="small" style="margin-top:0.75rem;">After sending, a confirmation page will open.</p></noscript>
+        </form>
+        <aside class="box enquiry-preview" id="enquiry-preview" aria-labelledby="preview-title" hidden>
+          <h3 id="preview-title">Your enquiry preview</h3>
+          <p class="small" style="margin-bottom:0.6rem;">The preview updates as you type. Copying it is optional and does not send an enquiry.</p>
+          <pre id="summary" class="summary" tabindex="0" aria-label="Enquiry details preview"></pre>
+          <button class="btn btn-secondary" id="copy-summary" type="button">Copy enquiry details</button>
+          <div class="status" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></div>
+          <p class="small" style="margin-top:0.75rem;">Submitting an enquiry does not book work or commit you to a price. We will agree the scope with you first.</p>
+        </aside>
       </div>
     </section>
 
@@ -789,26 +815,29 @@ footer a:hover {
         </div>
         <div class="box">
   <h3>Quick Message (Optional)</h3>
-  <form action="https://formspree.io/f/mqarjaew" method="POST">
+  <form id="contact-form" action="https://formspree.io/f/mqarjaew" method="POST" data-enquiry-form aria-describedby="contact-status">
+   <fieldset class="enquiry-fields">
+   <legend class="small">Name, email and message are required.</legend>
   <label for="contact-name">Your Name</label>
-  <input id="contact-name" name="name" type="text" placeholder="Name" required>
+   <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" pattern=".*\S.*" placeholder="Name" required>
 
   <label for="contact-email">Your Email</label>
-  <input id="contact-email" name="email" type="email" placeholder="you@example.com" required>
+   <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
 
   <label for="contact-message">Message</label>
-  <textarea id="contact-message" name="message" placeholder="Short description of how we can help you." required></textarea>
+   <textarea id="contact-message" name="message" maxlength="5000" placeholder="Short description of how we can help you." required></textarea>
 
   <!-- Email subject -->
-  <input type="hidden" name="_subject" value="New message from AzovNorth website">
-
-  <!-- Redirect after success -->
-  <input type="hidden" name="_redirect" value="https://www.azovnorth.ca/thank-you.html">
+   <input type="hidden" name="subject" value="New message from AzovNorth website">
+   <input type="hidden" name="enquiry_type" value="Quick message">
 
   <!-- Honeypot spam trap -->
-  <input type="text" name="_gotcha" style="display:none">
+   <div hidden aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 
-  <button class="btn btn-secondary" type="submit">Send message</button>
+   <div class="enquiry-actions"><button class="btn btn-secondary" type="submit">Send message</button></div>
+   </fieldset>
+   <div class="status enquiry-feedback" id="contact-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+   <button class="btn btn-secondary" type="button" data-new-enquiry hidden>Write another message</button>
 </form>
   <p class="small" style="margin-top:0.4rem;">For urgent projects, please call or email using the contact information provided.</p>
 </div>
@@ -844,92 +873,235 @@ footer a:hover {
   });
 }
     
-    const selectedServices = new Set();
-
     function scrollToId(id){
-      const el=document.getElementById(id);
-      if(el){el.scrollIntoView({behavior:'smooth'});}
-    }
-
-    function syncService(label,checked){
-      if(checked){selectedServices.add(label);}else{selectedServices.delete(label);}
+      const element=document.getElementById(id);
+      if(!element)return;
+      const header=document.querySelector('header');
+      const offset=header ? header.getBoundingClientRect().height+16 : 16;
+      const reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top:Math.max(0,element.getBoundingClientRect().top+window.scrollY-offset),behavior:reduceMotion?'auto':'smooth'});
     }
 
     function buildSummary(){
-      const company=document.getElementById('f-company').value.trim();
-      const contact=document.getElementById('f-contact').value.trim();
-      const email=document.getElementById('f-email').value.trim();
-      const phone=document.getElementById('f-phone').value.trim();
-      const location=document.getElementById('f-location').value.trim();
-      const machine=document.getElementById('f-machine').value.trim();
-      const notes=document.getElementById('f-notes').value.trim();
-      const services=[...selectedServices];
-      let lines=[];
-      lines.push('AzovNorth Industries – Quote Request');
-      lines.push('-----------------------------------');
-      if(company)lines.push('Company: '+company);
-      if(contact)lines.push('Contact: '+contact);
-      if(email)lines.push('Email: '+email);
-      if(phone)lines.push('Phone: '+phone);
-      if(location)lines.push('Site / City: '+location);
-      if(machine)lines.push('Machine / Line: '+machine);
-      lines.push('');
-      lines.push('Requested Services:');
-      if(services.length===0){
-        lines.push('- (No services selected yet)');
-      }else{
-        services.forEach(s=>lines.push('- '+s));
-      }
-      lines.push('');
-      lines.push('Brief Description / Notes:');
-      lines.push(notes?notes:'(Not provided yet)');
-      lines.push('');
-      lines.push('Please review this information and contact us with any questions or to provide a detailed quotation.');
+      const value=id=>document.getElementById(id).value.trim();
+      const services=Array.from(document.querySelectorAll('input[form="enquiry-form"][name="services"]:checked'),input=>input.value);
+      const lines=['AzovNorth Industries - Project Enquiry','-----------------------------------'];
+      const fields=[['Company','f-company'],['Contact','f-contact'],['Email','f-email'],['Phone','f-phone'],['Site / City','f-location'],['Machine / Line','f-machine']];
+      fields.forEach(([label,id])=>{if(value(id))lines.push(label+': '+value(id));});
+      lines.push('','Requested services:');
+      if(services.length)services.forEach(service=>lines.push('- '+service));
+      else lines.push('- Not specified; please advise.');
+      lines.push('','Description / preferred timing:',value('f-notes')||'(Add a brief description.)');
       return lines.join('\n');
     }
 
-    function generateSummary(){
-      const summary=buildSummary();
-      document.getElementById('summary').textContent=summary;
-      document.getElementById('status-msg').textContent='Summary generated. You can copy it or send it to AzovNorth by email.';
+    function updateSummary(){
+      document.getElementById('summary').textContent=buildSummary();
     }
 
-    function copySummary(){
-  const text=document.getElementById('summary').textContent;
-  if(!text||text.indexOf('Quote Request')===-1){
-    generateSummary();
-  }
+    async function copySummary(){
+      const summary=buildSummary();
+      const status=document.getElementById('copy-status');
+      document.getElementById('summary').textContent=summary;
+      if(!navigator.clipboard || typeof navigator.clipboard.writeText!=='function'){
+        status.textContent='Automatic copying is unavailable. Select the preview text and copy it manually.';
+        return;
+      }
+      try{
+        await navigator.clipboard.writeText(summary);
+        status.textContent='Current enquiry details copied. Copying does not send an enquiry.';
+      }catch{
+        status.textContent='Automatic copying was not permitted. Select the preview text and copy it manually.';
+      }
+    }
 
-  if(!navigator.clipboard){
-    document.getElementById('status-msg').textContent=
-      'Clipboard access not available. Please select and copy the text manually.';
-    return;
-  }
+    const enquiryStates=new WeakMap();
+    const ENQUIRY_TIMEOUT_MS=20000;
+    const unconfirmedMessage='We could not confirm whether your enquiry was received. Your details are still here. Please call or email us before sending it again to avoid a duplicate request.';
 
-  navigator.clipboard.writeText(document.getElementById('summary').textContent)
-    .then(()=>{
-      document.getElementById('status-msg').textContent=
-        'Summary copied to clipboard. Paste it into an email to AzovNorth Industries.';
-    })
-    .catch(()=>{
-      document.getElementById('status-msg').textContent=
-        'Could not copy automatically. You can select and copy the text manually.';
-    });
-}
+    function setEnquiryFeedback(form,kind,message,focus=false){
+      const status=enquiryStates.get(form).status;
+      status.dataset.state=kind;
+      status.textContent=message;
+      if(focus)status.focus();
+    }
+
+    function lockEnquiry(form,locked){
+      const state=enquiryStates.get(form);
+      if(locked){
+        state.originalFieldsetDisabled=state.fieldset.disabled;
+        state.externalControls=Array.from(form.elements)
+          .filter(control=>'disabled' in control && control!==state.fieldset && !state.fieldset.contains(control) && control!==state.newButton)
+          .map(control=>({control,disabled:control.disabled}));
+        state.fieldset.disabled=true;
+        state.externalControls.forEach(({control})=>control.disabled=true);
+      }else{
+        state.fieldset.disabled=state.originalFieldsetDisabled;
+        state.externalControls.forEach(({control,disabled})=>control.disabled=disabled);
+      }
+    }
+
+    function validateEnquiry(form){
+      Array.from(form.elements).forEach(field=>{
+        if(field.name==='_gotcha')return;
+        if(field.tagName==='TEXTAREA' || (field.tagName==='INPUT' && ['text','email','tel'].includes(field.type))){
+          field.value=field.value.trim();
+          field.setCustomValidity(field.required && !field.value ? 'Please complete this field.' : '');
+          if(field.checkValidity())field.removeAttribute('aria-invalid');
+          else field.setAttribute('aria-invalid','true');
+        }
+      });
+      return form.reportValidity();
+    }
+
+    function providerErrorMessage(data){
+      if(!data || typeof data!=='object')return '';
+      let messages=[];
+      if(Array.isArray(data.errors))messages=data.errors.map(error=>error && error.message).filter(message=>typeof message==='string');
+      if(!messages.length && typeof data.error==='string')messages=[data.error];
+      if(!messages.length && typeof data.detail==='string')messages=[data.detail];
+      return messages.slice(0,3).join(' ').slice(0,450);
+    }
+
+    function markProviderFieldErrors(form,data){
+      if(!data || !Array.isArray(data.errors))return;
+      data.errors.forEach(error=>{
+        if(!error || typeof error.field!=='string')return;
+        const field=form.elements.namedItem(error.field);
+        if(field && field.tagName && field.type!=='hidden'){
+          field.setAttribute('aria-invalid','true');
+          const ids=new Set((field.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));
+          ids.add(enquiryStates.get(form).status.id);
+          field.setAttribute('aria-describedby',Array.from(ids).join(' '));
+        }
+      });
+    }
+
+    async function submitEnquiry(event){
+      event.preventDefault();
+      const form=event.currentTarget;
+      const state=enquiryStates.get(form);
+      if(state.pending || state.sent)return;
+      if(!validateEnquiry(form)){
+        setEnquiryFeedback(form,'error','Please check the required name, email and description fields.');
+        return;
+      }
+
+      // Capture enabled controls, including the service checkboxes outside this form.
+      const payload=new FormData(form);
+      if(form.id==='enquiry-form'){
+        updateSummary();
+        payload.set('enquiry_summary',buildSummary());
+      }
+      state.pending=true;
+      lockEnquiry(form,true);
+      form.setAttribute('aria-busy','true');
+      state.submitButton.textContent='Sending…';
+      setEnquiryFeedback(form,'pending','Sending your enquiry…');
+      const controller=typeof AbortController==='function' ? new AbortController() : null;
+      let timeoutId;
+      try{
+        const request=(async()=>{
+          const response=await fetch(form.action,{
+            method:'POST',body:payload,headers:{Accept:'application/json'},
+            ...(controller ? {signal:controller.signal} : {})
+          });
+          let data=null;
+          try{data=await response.json();}catch{}
+          return {response,data};
+        })();
+        const timeout=new Promise((resolve,reject)=>{
+          timeoutId=setTimeout(()=>{
+            if(controller)controller.abort();
+            reject(new Error('Submission confirmation timed out.'));
+          },ENQUIRY_TIMEOUT_MS);
+        });
+        const {response,data}=await Promise.race([request,timeout]);
+        const hasProviderErrors=data && typeof data==='object' &&
+          (Boolean(data.error) || (Array.isArray(data.errors) ? data.errors.length>0 : Boolean(data.errors)));
+        // Formspree's current client identifies successful JSON by its next URL.
+        // Explicit ok:true also supports older successful JSON responses.
+        const confirmed=response.ok && data && typeof data==='object' && !Array.isArray(data) &&
+          !hasProviderErrors && data.ok!==false && (typeof data.next==='string' || data.ok===true);
+        if(confirmed){
+          state.sent=true;
+          state.submitButton.textContent='Enquiry submitted';
+          state.newButton.hidden=false;
+          setEnquiryFeedback(form,'success','Thank you — your enquiry has been submitted. We will review the details and reply by email. Your submitted details are still shown on this page; use the button to start another enquiry.',true);
+        }else if(response.status===429){
+          setEnquiryFeedback(form,'error','The enquiry service is temporarily limiting requests. Your details are still here. Please wait before trying again, or call or email us.',true);
+        }else if((response.status>=400 && response.status<500) || (response.ok && hasProviderErrors)){
+          const detail=providerErrorMessage(data);
+          markProviderFieldErrors(form,data);
+          setEnquiryFeedback(form,'error','The enquiry could not be submitted. '+(detail ? detail+' ' : '')+'Your details are still here. Please check them and try again, or call or email us.',true);
+        }else{
+          setEnquiryFeedback(form,'error',unconfirmedMessage,true);
+        }
+      }catch{
+        // A network failure or timeout does not prove the server rejected the request.
+        // Leave all data intact and never retry a POST automatically.
+        setEnquiryFeedback(form,'error',unconfirmedMessage,true);
+      }finally{
+        clearTimeout(timeoutId);
+        state.pending=false;
+        form.setAttribute('aria-busy','false');
+        if(!state.sent){
+          lockEnquiry(form,false);
+          state.submitButton.textContent=state.submitLabel;
+        }
+      }
+    }
+
+    function initialiseEnquiryForms(){
+      const mainForm=document.getElementById('enquiry-form');
+      document.getElementById('enquiry-preview').hidden=false;
+      document.getElementById('enquiry-layout').classList.add('has-preview');
+      document.getElementById('copy-summary').addEventListener('click',copySummary);
+      mainForm.addEventListener('input',()=>{
+        updateSummary();
+        document.getElementById('copy-status').textContent='';
+      });
+      document.querySelectorAll('input[form="enquiry-form"][name="services"]').forEach(input=>{
+        input.addEventListener('change',()=>{
+          updateSummary();
+          document.getElementById('copy-status').textContent='';
+        });
+      });
+      window.addEventListener('pageshow',updateSummary);
+      updateSummary();
+
+      document.querySelectorAll('[data-enquiry-form]').forEach(form=>{
+        const state={pending:false,sent:false,fieldset:form.querySelector('fieldset'),
+          status:form.querySelector('.enquiry-feedback'),submitButton:form.querySelector('[type="submit"]'),
+          newButton:form.querySelector('[data-new-enquiry]'),externalControls:[]};
+        state.submitLabel=state.submitButton.textContent;
+        enquiryStates.set(form,state);
+        form.addEventListener('input',event=>{
+          const field=event.target;
+          if(typeof field.setCustomValidity==='function')field.setCustomValidity('');
+          field.removeAttribute('aria-invalid');
+          const describedBy=(field.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id && id!==state.status.id);
+          if(describedBy.length)field.setAttribute('aria-describedby',describedBy.join(' '));
+          else field.removeAttribute('aria-describedby');
+        });
+        state.newButton.addEventListener('click',()=>{
+          if(state.pending || !state.sent)return;
+          form.reset();
+          lockEnquiry(form,false);
+          state.sent=false;
+          state.newButton.hidden=true;
+          state.submitButton.textContent=state.submitLabel;
+          setEnquiryFeedback(form,'','');
+          if(form===mainForm){updateSummary();document.getElementById('copy-status').textContent='';}
+          form.elements.namedItem('name').focus();
+        });
+        // Without fetch/FormData, retain the ordinary HTML POST and provider confirmation.
+        if(typeof window.fetch==='function' && typeof window.FormData==='function')form.addEventListener('submit',submitEnquiry);
+      });
+    }
 
     document.getElementById('year').textContent=new Date().getFullYear();
-  
-// Clear everything on page load for a fresh start
-window.addEventListener('DOMContentLoaded', () => {
-  localStorage.removeItem('azovnorth_quote');
-  const textInputs = document.querySelectorAll('#quote-section input[type="text"], #quote-section input[type="email"], #quote-section textarea');
-  textInputs.forEach(input => input.value = '');
-  const serviceIds = ['svc-audit','svc-backup','svc-roadmap','svc-planning','svc-plc-rewrite','svc-hmi','svc-turnkey','svc-mods','svc-support'];
-  serviceIds.forEach(id => { const el=document.getElementById(id); if(el) el.checked=false; });
-  selectedServices.clear();
-  document.getElementById('summary').textContent='No services selected yet.';
-  document.getElementById('status-msg').textContent='';
-});
+    initialiseEnquiryForms();
   </script>
 </body>
 </html>
