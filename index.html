@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>AzovNorth Industries | Industrial Automation & Control</title>
+  <title>PLC Programming Winnipeg | AzovNorth Industries</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Industrial automation and PLC programming services for manufacturers in Winnipeg and Manitoba. Control system audits, HMI redesign, and modernization planning.">
+  <meta name="description" content="PLC and HMI programming, troubleshooting, backups, and planned control upgrades for manufacturers in Winnipeg and Manitoba.">
   <!-- OpenGraph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.azovnorth.ca/">
-<meta property="og:title" content="AzovNorth Industries | Industrial Automation & Controls">
-<meta property="og:description" content="Industrial automation, PLC and HMI programming, control system audits, and modernization planning for manufacturers in Winnipeg and Manitoba.">
+<meta property="og:title" content="PLC Programming Winnipeg | AzovNorth Industries">
+<meta property="og:description" content="PLC and HMI programming, troubleshooting, backups, and planned control upgrades for manufacturers in Winnipeg and Manitoba.">
 <meta property="og:image" content="https://www.azovnorth.ca/og-image.jpg">
   <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AzovNorth Industries | Industrial Automation & Controls">
-<meta name="twitter:description" content="Industrial automation, PLC and HMI programming, control system audits, and modernization planning in Winnipeg and Manitoba.">
+<meta name="twitter:title" content="PLC Programming Winnipeg | AzovNorth Industries">
+<meta name="twitter:description" content="PLC and HMI programming, troubleshooting, backups, and planned control upgrades for manufacturers in Winnipeg and Manitoba.">
 <meta name="twitter:image" content="https://www.azovnorth.ca/og-image.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#050814">
@@ -27,7 +27,7 @@
   "@type": "LocalBusiness",
   "name": "AzovNorth Industries",
   "url": "https://azovnorth.ca",
-  "description": "Industrial automation, PLC and HMI programming, control system audits, and modernization planning in Winnipeg, Manitoba.",
+  "description": "PLC and HMI programming, troubleshooting, backups, and planned control upgrades for manufacturers in Winnipeg and Manitoba.",
   "logo": "https://azovnorth.ca/logo.webp",
   "image": "https://azovnorth.ca/og-image.jpg",
   "telephone": "+1-204-292-6667",
@@ -94,19 +94,6 @@
   max-width:100%;
   object-fit:contain;
 }
-@media (max-width:768px){
-  header{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-  }
-
-  header img.logo{
-    height:80px;
-    margin-bottom:0.5rem;
-  }
-}
     header .contact-mini{
       text-align:right;
       font-size:0.85rem;
@@ -147,7 +134,7 @@
       font-size:2.6rem;
       margin-bottom:0.4rem;
     }
-    .hero h2{
+    .hero .hero-tagline{
       font-size:1.15rem;
       font-weight:500;
       color:var(--accent-soft);
@@ -162,7 +149,7 @@
       display:flex;
       flex-wrap:wrap;
       gap:0.5rem;
-      margin-bottom:1.4rem;
+      margin-top:1.2rem;
     }
     .badge{
       padding:0.25rem 0.55rem;
@@ -208,7 +195,7 @@
       border:1px solid rgba(255,255,255,0.08);
       box-shadow:0 22px 40px rgba(0,0,0,0.55);
     }
-    .hero-aside h3{
+    .hero-aside h2{
       font-size:1.05rem;
       margin-bottom:0.2rem;
     }
@@ -230,6 +217,7 @@
     }
 
     section{margin-bottom:2.75rem;}
+    #service-choices,#quote-section{scroll-margin-top:8.5rem;}
     .section-title{
       font-size:1.5rem;
       margin-bottom:0.3rem;
@@ -254,6 +242,28 @@
       grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
       gap:1.1rem;
     }
+    .service-choices-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:1.1rem;
+    }
+    .service-choices-grid .service-choice{
+      min-width:0;
+      padding:1.25rem;
+      gap:0.8rem;
+      border-top:3px solid var(--accent-soft);
+    }
+    .service-choice h3{font-size:1.15rem;line-height:1.35;}
+    .service-choices-grid .service-choice p{font-size:0.95rem;}
+    .service-choice .btn{
+      justify-content:center;
+      margin-top:auto;
+      min-height:44px;
+      text-align:center;
+      line-height:1.4;
+      white-space:normal;
+    }
+    a.btn:hover{text-decoration:none;}
     .card{
       background:var(--card-bg);
       border-radius:14px;
@@ -389,11 +399,18 @@
     footer .social a{margin-right:0.5rem;}
 
     @media(max-width:768px){
-      .hero{grid-template-columns:1fr;}
-      .hero-aside{order:-1;}
-      header{flex-direction:column;align-items:flex-start;}
+      .hero{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding:1.75rem 0 1.5rem;}
+      .hero h1{font-size:clamp(1.9rem,7.5vw,2.3rem);line-height:1.2;}
+      .hero .hero-tagline{font-size:1rem;}
+      .hero .cta-row .btn{justify-content:center;min-height:44px;}
+      header{flex-direction:column;align-items:flex-start;gap:0.55rem;padding:0.65rem 5vw;}
+      header img.logo{height:48px;margin:0;}
       header .contact-mini{text-align:left;}
-      .two-col,.contact-cols{grid-template-columns:1fr;}
+      header .contact-mini div{white-space:normal;}
+      .top-nav{width:100%;gap:0.25rem;flex-wrap:wrap;}
+      .top-nav button{min-height:44px;padding:0.35rem 0.65rem;}
+      .service-choices-grid,.two-col,.contact-cols{grid-template-columns:minmax(0,1fr);}
+      #service-choices,#quote-section{scroll-margin-top:14rem;}
     }
   /* === Project image layout fix === */
 .project-image {
@@ -455,7 +472,7 @@ footer a:hover {
 </picture>
   </div>
   <nav class="top-nav">
-    <button type="button" onclick="scrollToId('services')">Services</button>
+    <button type="button" onclick="scrollToId('service-choices')">Services</button>
     <button type="button" onclick="scrollToId('projects')">Projects</button>
     <button type="button" onclick="scrollToId('quote-section')">Quote</button>
     <button type="button" onclick="scrollToId('contact')">Contact</button>
@@ -469,30 +486,52 @@ footer a:hover {
 
   <main>
     <section class="hero" id="top">
-      <div>
-        <h1>Industrial Automation &amp; Control System Upgrades</h1>
-        <h2>Where Sparks Meet Innovation – Serving Winnipeg and Manitoba</h2>
-        <p>AzovNorth Industries helps manufacturers keep critical equipment running by auditing existing control systems, backing up programs, and planning safe migrations from aging PLC and HMI platforms to modern, supportable solutions.</p>
+      <div class="hero-intro">
+        <h1>PLC Programming &amp; Control System Upgrades in Winnipeg</h1>
+        <p class="hero-tagline">Where Sparks Meet Innovation</p>
+        <p>PLC and HMI programming, troubleshooting, backups, and planned upgrades for manufacturing and processing equipment in Winnipeg and Manitoba. We help maintenance teams improve existing machines and prepare practical migrations from aging controls.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#quote-section" data-section-link>Discuss Your Project</a>
+          <a class="btn btn-secondary" href="#service-choices" data-section-link>Explore Services</a>
+        </div>
         <div class="hero-badges">
           <span class="badge">Industrial Electrician – Journeyperson</span>
           <span class="badge">PLC &amp; HMI Programming</span>
           <span class="badge">Legacy System Modernization</span>
         </div>
-        <div class="cta-row">
-          <button class="btn btn-primary" onclick="scrollToId('quote-section')">Request a Quote</button>
-          <button class="btn btn-secondary" onclick="scrollToId('services')">View Services</button>
-        </div>
       </div>
       <aside class="hero-aside">
-        <h3>Not sure where to start?</h3>
+        <h2>Not sure where to start?</h2>
         <p>Many plants run on older PLCs and HMIs with no backups and limited support. AzovNorth helps you understand the risk and plan upgrades before problems stop production.</p>
         <ul>
           <li>Non‑intrusive control system audits</li>
           <li>Secure PLC &amp; HMI program backups</li>
           <li>Clear roadmaps for replacement and migration</li>
         </ul>
-        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.2rem;">Use the quote form below to select the services you are interested in. No technical background required.</p>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.2rem;">Describe your situation in the enquiry form. Selecting a service is optional, and you do not need to know the controller model.</p>
       </aside>
+    </section>
+
+    <section id="service-choices" aria-labelledby="service-choices-title" tabindex="-1">
+      <h2 class="section-title" id="service-choices-title">What does your machine need?</h2>
+      <p class="section-sub">Choose the closest starting point, or simply tell us what needs attention. We will discuss the scope with you before preparing a quote.</p>
+      <div class="service-choices-grid">
+        <article class="card service-choice">
+          <h3>Fix or improve an existing machine</h3>
+          <p>Discuss a control fault, a sequence change, clearer alarms, or improvements to your operator screens.</p>
+          <a class="btn btn-secondary" href="#quote-section" data-section-link>Discuss a machine issue</a>
+        </article>
+        <article class="card service-choice">
+          <h3>Backups &amp; controls review</h3>
+          <p>Review the available PLC and HMI files, identify the equipment, and understand gaps in your recovery information.</p>
+          <a class="btn btn-secondary" href="#quote-section" data-section-link>Discuss backups and controls</a>
+        </article>
+        <article class="card service-choice">
+          <h3>Plan a controls upgrade</h3>
+          <p>Plan changes to aging controls, including the existing system, programming scope, testing, and commissioning support.</p>
+          <a class="btn btn-secondary" href="#quote-section" data-section-link>Discuss an upgrade</a>
+        </article>
+      </div>
     </section>
 
     <section id="services">
@@ -670,8 +709,8 @@ footer a:hover {
       </div>
     </section>
 
-    <section id="quote-section">
-      <h2 class="section-title">Send a Project Enquiry</h2>
+    <section id="quote-section" aria-labelledby="enquiry-title" tabindex="-1">
+      <h2 class="section-title" id="enquiry-title">Send a Project Enquiry</h2>
       <p class="section-sub">Tell us what needs attention. We will review your enquiry and contact you to discuss the scope before preparing a quote. Selecting a service above is optional.</p>
       <div class="two-col enquiry-layout" id="enquiry-layout">
         <form id="enquiry-form" class="box" action="https://formspree.io/f/mqarjaew" method="POST" data-enquiry-form aria-describedby="enquiry-help enquiry-status">
@@ -881,6 +920,18 @@ footer a:hover {
       const reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({top:Math.max(0,element.getBoundingClientRect().top+window.scrollY-offset),behavior:reduceMotion?'auto':'smooth'});
     }
+
+    // Keep ordinary fragment links as a fallback; enhance normal activation only.
+    document.querySelectorAll('a[data-section-link]').forEach(link=>{
+      link.addEventListener('click',event=>{
+        if(event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+        const section=document.getElementById(link.hash.slice(1));
+        if(!section)return;
+        event.preventDefault();
+        scrollToId(section.id);
+        section.focus({preventScroll:true});
+      });
+    });
 
     function buildSummary(){
       const value=id=>document.getElementById(id).value.trim();
